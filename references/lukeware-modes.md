@@ -1,9 +1,9 @@
-<!-- lukeware-inject v1.1 -->
+<!-- lukeware-inject v1.2 -->
 # Lukeware Modes
 
 Two working modes: **manual** (default) and **automatic**. The user switches with `/modo-auto` and `/modo-manual`.
 
-**Priority while automatic mode is on:** the hard limits in section 3 > this block > Lukeware Guidelines > Lukeware Response Format. In manual mode this block changes nothing.
+**Priority while automatic mode is on:** the hard limits in section 3 > this block > Lukeware Guidelines > Lukeware Response Format > Lukeware Critical Partner. In manual mode this block changes nothing.
 
 ## 1. Turning automatic mode on (`/modo-auto`)
 
