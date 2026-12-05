@@ -1,13 +1,16 @@
 # skill-luke-inject
 
-Inject **Lukeware Guidelines** and **Lukeware Response Format** into any project's `CLAUDE.md` so every Claude Code session follows them automatically.
+Inject **Lukeware Modes**, **Lukeware Guidelines** and **Lukeware Response Format** into any project's `CLAUDE.md` so every Claude Code session follows them automatically.
 
 ## What it does
 
-When you run `/luke-inject`, this skill prepends two rule documents to your project's `CLAUDE.md`:
+When you run `/luke-inject`, this skill prepends three rule documents to your project's `CLAUDE.md`:
 
-1. **Lukeware Guidelines** — behavioral rules for LLM-assisted coding: think before coding, simplicity first, surgical changes, goal-driven execution, safety, and honest reporting.
-2. **Lukeware Response Format** — a reply template (Context / What is being done / Next step) that keeps every Claude response short, clear, and actionable.
+1. **Lukeware Modes** — manual (default) and automatic mode, switched with `/modo-auto` and `/modo-manual`.
+2. **Lukeware Guidelines** — behavioral rules for LLM-assisted coding: think before coding, simplicity first, surgical changes, goal-driven execution, safety, and honest reporting.
+3. **Lukeware Response Format** — a reply template (Context / What is being done / Next step) that keeps every Claude response short, clear, and actionable.
+
+It also installs the `/modo-auto` and `/modo-manual` commands in `~/.claude/skills/`.
 
 The injection is **idempotent**: running it again updates the blocks instead of duplicating them.
 
@@ -57,6 +60,25 @@ Claude will:
 - Prepend the Lukeware rules at the top.
 - Report what changed.
 
+### Automatic and manual mode
+
+```
+/modo-auto
+```
+
+Claude asks one question: until what time automatic mode should run (it recommends an option). Until then it:
+- asks nothing, approves its own recommendations, and keeps working through the current plan or spec and the next pending ones;
+- stops when nothing is pending, and sends a summary;
+- may free RAM, VRAM and disk by stopping processes, services or sessions in the way, never operating system processes and never shutting down the machine.
+
+Even in automatic mode it never deletes data, force-pushes, drops tables, touches credentials or production settings, or installs dependencies: it skips those tasks and lists them in the summary. Claude Code permission prompts still appear unless you pick a permission mode such as auto or bypass in the app.
+
+```
+/modo-manual
+```
+
+Goes back to normal: Claude asks and confirms again, and sends a summary of what it did.
+
 ### Check if already injected
 
 ```
@@ -71,11 +93,11 @@ Reports whether the blocks are present and up to date, without editing anything.
 /luke-inject --remove
 ```
 
-Strips the Lukeware blocks from `CLAUDE.md` (asks for confirmation first).
+Strips the Lukeware blocks from `CLAUDE.md` (asks for confirmation first). The `/modo-auto` and `/modo-manual` commands stay in `~/.claude/skills/`; delete them by hand if you no longer want them.
 
 ## How it works
 
-The skill uses heading-based detection (`# Lukeware Guidelines` and `# Lukeware Response Format`) to find existing blocks. Each block starts with a version comment (`<!-- lukeware-inject v1.0 -->`). The original content of `CLAUDE.md` stays intact below a `---` separator.
+The skill uses heading-based detection (`# Lukeware Modes`, `# Lukeware Guidelines` and `# Lukeware Response Format`) to find existing blocks. Each block starts with a version comment (`<!-- lukeware-inject v1.1 -->`). The original content of `CLAUDE.md` stays intact below a `---` separator.
 
 ## File structure
 
@@ -83,8 +105,12 @@ The skill uses heading-based detection (`# Lukeware Guidelines` and `# Lukeware 
 skill-luke-inject/
 ├── SKILL.md                              # Skill definition and instructions
 ├── references/
+│   ├── lukeware-modes.md                 # Canonical Lukeware Modes text
 │   ├── lukeware-guidelines.md            # Canonical Lukeware Guidelines text
-│   └── lukeware-response-format.md       # Canonical Lukeware Response Format text
+│   ├── lukeware-response-format.md       # Canonical Lukeware Response Format text
+│   └── commands/
+│       ├── modo-auto/SKILL.md            # /modo-auto command
+│       └── modo-manual/SKILL.md          # /modo-manual command
 └── README.md                             # This file
 ```
 

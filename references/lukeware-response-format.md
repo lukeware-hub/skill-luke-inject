@@ -1,4 +1,4 @@
-<!-- lukeware-inject v1.0 -->
+<!-- lukeware-inject v1.1 -->
 # Lukeware Response Format
 
 Every reply must be simple, clear, short, objective, and contextualized. Use in every final reply of a turn. Skip only for the exception in section 6.

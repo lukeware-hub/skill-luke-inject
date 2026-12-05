@@ -1,4 +1,4 @@
-<!-- lukeware-inject v1.0 -->
+<!-- lukeware-inject v1.1 -->
 # Lukeware Guidelines
 
 Behavioral guidelines to reduce common LLM coding mistakes. Bias toward caution over speed; for trivial (small, reversible, low-risk) changes, use judgment.
