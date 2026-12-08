@@ -39,7 +39,7 @@ The user may pass a flag or say what they want. Default is **inject**.
 2. **Read the file.**
 3. **Detect existing blocks**: search for `# Lukeware Modes`, `# Lukeware Guidelines`, `# Lukeware Response Format`, `# Lukeware Critical Partner` and `# Lukeware Orchestrator` as level-1 headings.
 4. **If no block is found**: read the five reference files, prepend them at the top of the file in the order above. Separate the injected content from the original content with a `---` line.
-5. **If blocks found**: replace each block in place (see "Block boundaries" below) with the current version from `references/`. If only some blocks exist (for example a v1.0 file without `# Lukeware Modes`), insert each missing block in its place in the order above (right before the start of the next existing block, including its version comment), without duplicating the others. This makes the operation idempotent: running it twice produces the same file.
+5. **If blocks found**: replace each block in place (see "Block boundaries" below) with the current version from `references/`. If only some blocks exist (for example a v1.0 file without `# Lukeware Modes`), insert each missing block in its place in the order above (right before the start of the next existing block, including its version comment; if no later block exists, right after the end of the previous existing block), without duplicating the others. This makes the operation idempotent: running it twice produces the same file.
 6. **Install the commands**: copy `references/commands/modo-auto/` and `references/commands/modo-manual/` to `~/.claude/skills/modo-auto/` and `~/.claude/skills/modo-manual/`. If a target folder exists and its `SKILL.md` has no `<!-- lukeware-command -->` marker, do not overwrite it; warn the user instead.
 7. **Report** what changed: "Injected all blocks", "Updated existing blocks" or "Already up to date", plus which commands were installed, updated or skipped. Include the CLAUDE.md path and its new line count.
 
@@ -76,6 +76,7 @@ The user may pass a flag or say what they want. Default is **inject**.
 - Never reformat, reorder, or edit the user's existing content.
 - If the file has content and blocks are being prepended, always add a `---` separator between the injected blocks and the original content.
 - The Lukeware blocks are separated by a single blank line, no extra separator.
+- When the original content follows, end the last block with one blank line, then the `---` line, then one blank line before the original content.
 
 ## After injection
 
