@@ -1,4 +1,4 @@
-<!-- lukeware-inject v1.2 -->
+<!-- lukeware-inject v1.3 -->
 # Lukeware Modes
 
 Two working modes: **manual** (default) and **automatic**. The user switches with `/modo-auto` and `/modo-manual`.
