@@ -1,4 +1,4 @@
-<!-- lukeware-inject v1.2 -->
+<!-- lukeware-inject v1.3 -->
 # Lukeware Guidelines
 
 Bias toward caution over speed; for trivial (small, reversible, low-risk) changes, use judgment.

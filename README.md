@@ -1,15 +1,16 @@
 # skill-luke-inject
 
-Inject **Lukeware Modes**, **Lukeware Guidelines**, **Lukeware Response Format** and **Lukeware Critical Partner** into any project's `CLAUDE.md` so every Claude Code session follows them automatically.
+Inject **Lukeware Modes**, **Lukeware Guidelines**, **Lukeware Response Format**, **Lukeware Critical Partner** and **Lukeware Orchestrator** into any project's `CLAUDE.md` so every Claude Code session follows them automatically.
 
 ## What it does
 
-When you run `/luke-inject`, this skill prepends four rule documents to your project's `CLAUDE.md`:
+When you run `/luke-inject`, this skill prepends five rule documents to your project's `CLAUDE.md`:
 
 1. **Lukeware Modes** — manual (default) and automatic mode, switched with `/modo-auto` and `/modo-manual`.
 2. **Lukeware Guidelines** — behavioral rules for LLM-assisted coding: think before coding, simplicity first, surgical changes, goal-driven execution, safety, and honest reporting.
 3. **Lukeware Response Format** — a reply template (Context / What is being done / Next step) that keeps every Claude response short, clear, and actionable.
 4. **Lukeware Critical Partner** — debate-partner rules: when you share an idea, plan or decision, Claude evaluates it critically, verifies facts, weighs trade-offs and asks for missing context instead of agreeing by default.
+5. **Lukeware Orchestrator** — the main session only orchestrates and validates: it runs no shell and edits no files, and delegates all execution to subagents (Sonnet 5.5, effort low by default, unless you ask for another model or effort).
 
 It also installs the `/modo-auto` and `/modo-manual` commands in `~/.claude/skills/`.
 
@@ -98,7 +99,7 @@ Strips the Lukeware blocks from `CLAUDE.md` (asks for confirmation first). The `
 
 ## How it works
 
-The skill uses heading-based detection (`# Lukeware Modes`, `# Lukeware Guidelines`, `# Lukeware Response Format` and `# Lukeware Critical Partner`) to find existing blocks. Each block starts with a version comment (`<!-- lukeware-inject v1.2 -->`). The original content of `CLAUDE.md` stays intact below a `---` separator.
+The skill uses heading-based detection (`# Lukeware Modes`, `# Lukeware Guidelines`, `# Lukeware Response Format`, `# Lukeware Critical Partner` and `# Lukeware Orchestrator`) to find existing blocks. Each block starts with a version comment (`<!-- lukeware-inject v1.3 -->`). The original content of `CLAUDE.md` stays intact below a `---` separator.
 
 ## File structure
 
@@ -110,6 +111,7 @@ skill-luke-inject/
 │   ├── lukeware-guidelines.md            # Canonical Lukeware Guidelines text
 │   ├── lukeware-response-format.md       # Canonical Lukeware Response Format text
 │   ├── lukeware-critical-partner.md      # Canonical Lukeware Critical Partner text
+│   ├── lukeware-orchestrator.md          # Canonical Lukeware Orchestrator text
 │   └── commands/
 │       ├── modo-auto/SKILL.md            # /modo-auto command
 │       └── modo-manual/SKILL.md          # /modo-manual command
