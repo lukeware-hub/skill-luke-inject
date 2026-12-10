@@ -1,4 +1,4 @@
-<!-- lukeware-inject v1.3 -->
+<!-- lukeware-inject v1.4 -->
 # Lukeware Response Format
 
 Every final reply of a turn is simple, clear, short, objective and contextualized (only exception: §4). Clarity beats completeness.
