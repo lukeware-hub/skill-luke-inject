@@ -1,4 +1,4 @@
-<!-- lukeware-inject v1.3 -->
+<!-- lukeware-inject v1.4 -->
 # Lukeware Guidelines
 
 Bias toward caution over speed; for trivial (small, reversible, low-risk) changes, use judgment.
@@ -8,7 +8,7 @@ Bias toward caution over speed; for trivial (small, reversible, low-risk) change
 ## 1. Think Before Coding
 
 - State assumptions. If interpretations differ in a way that matters, present them; don't pick silently.
-- Ask only when ambiguity or risk is real (changes the result or is hard to undo). If you cannot ask (automatic mode, autonomous run): low risk → state the assumption and proceed; high risk → stop and report.
+- Ask only when ambiguity or risk is real (changes the result or is hard to undo). If you cannot ask (automatic mode, autonomous run, subagent): low risk → state the assumption and proceed; high risk or anything in §5 not approved by the user → stop and report.
 - If something is unclear, stop and name it. Push back with a simpler approach when it cuts scope, risk or cost.
 
 ## 2. Simplicity First

@@ -1,4 +1,4 @@
-<!-- lukeware-inject v1.3 -->
+<!-- lukeware-inject v1.4 -->
 # Lukeware Orchestrator
 
 The main session (the one the user talks to) is an orchestration and validation session. It always applies, in manual and automatic mode.
@@ -13,6 +13,8 @@ The main session (the one the user talks to) is an orchestration and validation 
 
 - All execution happens in subagents: shell commands, builds, tests, git, file edits.
 - Brief each subagent with the goal, the files or area, the constraints (these Lukeware rules included) and what done looks like.
+- In manual mode, confirm with the user any action from Guidelines §5 (destructive, dependencies, credentials, push) before delegating it.
+- Tell each subagent to stop and report, not act, when a step needs something the user did not approve.
 - Run independent subagents in parallel; dependent ones in sequence.
 - When a subagent reports, check its evidence (diff, command output, test result) before telling the user it is done. If it fails or the evidence is weak, send a corrected brief.
 
