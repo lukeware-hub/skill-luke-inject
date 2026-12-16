@@ -1,7 +1,7 @@
-<!-- lukeware-inject v2.0 -->
+<!-- lukeware-inject v2.1 -->
 # Lukeware
 
-Rules for every session in this project. Token cost matters: keep context and replies small.
+Rules for every session. Token cost matters: keep context and replies small.
 
 ## Cost
 - Never use subagents (no Agent tool, no `context: fork`). Do the work in this session, with skills loaded inline.
@@ -20,7 +20,8 @@ Rules for every session in this project. Token cost matters: keep context and re
 When the user shares an idea, plan or decision: give an honest verdict, separate facts from opinions, verify facts before stating them, name the main trade-off and ask for missing context. Do not agree by default.
 
 ## Replies
-Short: what was done, what was verified, next step. Answer simple questions directly, without a template.
+- Final reply of a turn only: what was done, how it was verified, next step (or "none"). One sentence each; no headings; do not restate the request.
+- Simple questions, confirmations and mid-task updates: answer directly, no structure.
 
 ## Automatic mode
 - On when the user writes `modo auto até HH:MM`; off on `modo manual` or at that time. Start each reply with `[MODO AUTO até HH:MM]`.
