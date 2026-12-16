@@ -11,7 +11,7 @@ Writes the single block in `references/lukeware.md` into the project's CLAUDE.md
 `./CLAUDE.md`, else `./.claude/CLAUDE.md`, else create `./CLAUDE.md`. Never create `.claude/`.
 
 ## Modes (default: inject)
-- **inject**: if `# Lukeware` exists, replace the block; else prepend it, then a blank line, `---`, a blank line and the original content. Also remove any v1.x blocks (`# Lukeware Modes`, `Guidelines`, `Response Format`, `Critical Partner`, `Orchestrator`, `Forks`). Idempotent.
+- **inject**: if `# Lukeware` exists, replace the block; else prepend it, then a blank line, `---`, a blank line and the original content. Also remove any v1.x blocks (`# Lukeware Modes`, `Guidelines`, `Response Format`, `Critical Partner`, `Orchestrator`, `Forks`), each with the `---` line right after it and the blank lines around that `---`. Keep the line endings (LF or CRLF) of the target file. Idempotent.
 - **--check**: report `up to date`, `outdated`, `missing` or `no CLAUDE.md`. Edit nothing.
 - **--remove**: ask the user, then strip the block and our `---`; delete the file if empty.
 
