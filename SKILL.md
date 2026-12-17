@@ -1,6 +1,7 @@
 ---
 name: luke-inject
 description: Inject, update, check or remove the lean Lukeware rules block (cost, work, replies, automatic mode) in the global ~/.claude/CLAUDE.md (or a project's with --project). Use for "luke-inject" or "inject lukeware".
+disable-model-invocation: true
 ---
 
 # luke-inject
