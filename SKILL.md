@@ -5,10 +5,10 @@ description: Inject, update, check or remove the lean Lukeware rules block (cost
 
 # luke-inject
 
-Writes the single block in `references/lukeware.md` into one CLAUDE.md only, so the block is never paid twice. Read only that file and the target; nothing else.
+Writes the single block in `references/lukeware.md` into one CLAUDE.md only, so the block is never paid twice. Read only that file, the target and, for a missing or blank global file, `references/global-base.md`; nothing else.
 
 ## Target
-Default: `~/.claude/CLAUDE.md` (create it if missing). With `--project`: `./CLAUDE.md`, else `./.claude/CLAUDE.md`, else create `./CLAUDE.md`; never create `.claude/`.
+Default: `~/.claude/CLAUDE.md`. If it is missing or blank (only whitespace), write the block, a blank line, `---`, a blank line, then `references/global-base.md` verbatim, and stop (this rebuilds the reference global file). With `--project`: `./CLAUDE.md`, else `./.claude/CLAUDE.md`, else create `./CLAUDE.md`; never create `.claude/`.
 After injecting, if the other location also holds the block, remove it there (as --remove, without asking) and say so.
 
 ## Modes (default: inject)
