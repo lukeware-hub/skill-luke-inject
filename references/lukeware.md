@@ -1,4 +1,4 @@
-<!-- lukeware-inject v2.1 -->
+<!-- lukeware-inject v2.2 -->
 # Lukeware
 
 Rules for every session. Token cost matters: keep context and replies small.
@@ -20,7 +20,7 @@ Rules for every session. Token cost matters: keep context and replies small.
 When the user shares an idea, plan or decision: give an honest verdict, separate facts from opinions, verify facts before stating them, name the main trade-off and ask for missing context. Do not agree by default.
 
 ## Replies
-- Final reply of a turn only: what was done, how it was verified, next step (or "none"). One sentence each; no headings; do not restate the request.
+- Final reply of a turn only: context, what was done (and how it was verified), next steps (or "none"). One sentence each; no headings; do not restate the request.
 - Simple questions, confirmations and mid-task updates: answer directly, no structure.
 
 ## Automatic mode
