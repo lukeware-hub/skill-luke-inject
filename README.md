@@ -3,7 +3,7 @@
 Injects one lean **Lukeware** block into the global `~/.claude/CLAUDE.md` (or a project's with `--project`), so every Claude Code session follows it. One location only: the block is never paid twice. v2 is built for low token cost.
 
 ## What the block says
-- **Cost**: no subagents; one task at a time; skills loaded only when needed; read only the lines you need; the user is told when to run `/clear`; new sessions are suggested, never opened.
+- **Cost**: no subagents and no Claude workflows; separate work runs through `claude -p` or the API; skills only when named; Sonnet 5.6 by default; one task at a time; read only the lines you need; the user is told when to run `/clear`; new sessions are suggested, never opened.
 - **Work**: plan briefly, surgical changes, verify before claiming done, ask before risky actions.
 - **Ideas and decisions**: honest, critical verdicts instead of default agreement.
 - **Replies**: short (done / verified / next step).
@@ -26,7 +26,7 @@ cp -r skill-luke-inject ~/.claude/skills/luke-inject
 ```
 
 ## Usage
-- `/luke-inject`: inject or update in `~/.claude/CLAUDE.md` (also replaces v1.x blocks and removes a duplicate from the project).
+- `/luke-inject`: reset `~/.claude/CLAUDE.md` to the block plus the base text, keep your own sections, save a backup in `CLAUDE.md.bak` and set `sonnet` as the default model in `settings.json`.
 - `/luke-inject --project`: inject into this project's `CLAUDE.md` instead.
 - `/luke-inject --check`: report the state, change nothing.
 - `/luke-inject --remove`: remove the block after confirmation.
